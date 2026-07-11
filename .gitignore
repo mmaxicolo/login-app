@@ -1,0 +1,29 @@
+# Herramientas de IA y Agentes
+.agents/
+.gemini/
+skills-lock.json
+
+# Entornos de desarrollo locales
+.vscode/
+
+# Dependencias de Node
+node_modules/
+
+# Archivos de entorno (Credenciales/Secretos)
+.env
+.env.local
+.env.*
+
+# Builds / Compilados
+dist/
+build/
+.next/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db

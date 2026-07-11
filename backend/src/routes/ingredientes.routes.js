@@ -6,10 +6,10 @@ import { validateSchema } from "../middlewares/validator.middleware.js";
 
 const router = Router();
 
-router.get('/getIngrediente', authRequired, getIngredientes);
-router.post('/createIngrediente', authRequired, validateSchema(bodyIngredientes), createIngrediente);
-router.post('/updateIngrediente/:id',authRequired, validateSchema(bodyIngredientes), updateIngrediente);
-router.post('/deleteIngrediente/:id', authRequired, deleteIngrediente);
-router.get('/getAIngrediente/:id', authRequired, getAIngrediente)
+router.get('/', authRequired, getIngredientes);
+router.post('/', authRequired, validateSchema(bodyIngredientes), createIngrediente);
+router.put('/:id',authRequired, validateSchema(bodyIngredientes), updateIngrediente);
+router.delete('/:id', authRequired, deleteIngrediente);
+router.get('/:id', authRequired, getAIngrediente)
 
 export default router;

@@ -1,9 +1,8 @@
-import { useSistema } from "../context/SistemaContext";
+import { useSistema } from "../../context/SistemaContext";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import VolverNavegacion from "../components/rows/VolverNavegacion.jsx";
-import Navbar from "../components/navbar/Index";
-import SearchBar from "../components/buscador/SearchBar.jsx";
+import VolverNavegacion from "../../components/Rows/VolverNavegacion.jsx";
+import SearchBar from "../../components/Buscador/SearchBar.jsx";
 
 function IngredientesSelectPage() {
   const {
@@ -51,7 +50,7 @@ function IngredientesSelectPage() {
     });
   };
   const handleSubmit = (ev) => {
-    ev.preventDefault();
+    if(ev) ev.preventDefault();
     try {
       selectIngredientes(params.id, ingredientesSeleccionados);
       navigate(`/getIngredientes/${params.id}`);
@@ -68,9 +67,13 @@ function IngredientesSelectPage() {
 
   return (
     <>
-      <Navbar />
-      <VolverNavegacion link={`/getIngredientes/${params.id}`} name={"Ingredientes"}/>
-      <SearchBar searchTerm={searchTerm} onSearchChange={handleSearchChange} /> 
+      <div className="top-container">
+        <VolverNavegacion link={`/getIngredientes/${params.id}`} name={"Ingredientes"}/>
+        <SearchBar searchTerm={searchTerm} onSearchChange={handleSearchChange} placeholder="Filtrar ingredientes..." /> 
+        <button type="button" className="btn btn-create" onClick={handleSubmit}>
+          Guardar Selección
+        </button>
+      </div> 
       <div className="container_form">
         <form className="form" onSubmit={handleSubmit}>
           {filteredIngrediente.map((i) => {
@@ -103,9 +106,6 @@ function IngredientesSelectPage() {
               </div>
             );
           })}
-          <button type="submit" className="btn">
-            Agregar
-          </button>
         </form>
       </div>
     </>

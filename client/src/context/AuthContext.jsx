@@ -70,14 +70,7 @@ export const AuthProvider = ({ children }) => {
         setLoading(false);
       }
     };
-    const cookie = Cookies.get();
-    if (cookie.token) {
-      verify();
-      return;
-    }
-    setLoading(false);
-    setIsAuthenticated(false);
-    setUser(null);
+    verify();
   }, []);
   return (
     <AuthContext.Provider

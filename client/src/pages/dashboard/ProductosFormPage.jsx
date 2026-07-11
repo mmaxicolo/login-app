@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { useSistema } from "../context/SistemaContext.jsx";
+import { useSistema } from "../../context/SistemaContext.jsx";
 import { useNavigate, useParams } from "react-router-dom";
-import VolverNavegacion from "../components/rows/VolverNavegacion.jsx";
-import Navbar from "../components/navbar/Index";
+import VolverNavegacion from "../../components/Rows/VolverNavegacion.jsx";
 
 function ProductosFormPage() {
   const [name, setName] = useState("");
@@ -37,11 +36,11 @@ function ProductosFormPage() {
 
   return (
     <>
-      <Navbar />
       <VolverNavegacion link={"/productos"} name={"Productos"} />
-      <form
-        className="form"
-        onSubmit={(ev) => {
+      <div className="container_form">
+        <form
+          className="form"
+        onSubmit={async (ev) => {
           ev.preventDefault();
           const producto = {
             id: params.id,
@@ -53,12 +52,13 @@ function ProductosFormPage() {
             ingredientes,
           };
           try {
+            let success;
             if (params.id) {
-              updateProducto(params.id, producto);
+              success = await updateProducto(params.id, producto);
             } else {
-              createProducto(producto);
+              success = await createProducto(producto);
             }
-            navigate("/productos");
+            if(success) navigate("/productos");
           } catch (error) {
             console.log(error);
           }
@@ -69,7 +69,7 @@ function ProductosFormPage() {
           <input
             autoComplete="off"
             onFocus={handleFocus}
-            onBlur={(ev) => handleBlur(ev, "User")}
+            onBlur={(ev) => handleBlur(ev, "Name")}
             type="text"
             className="inputs"
             name="name"
@@ -82,7 +82,7 @@ function ProductosFormPage() {
           <input
             autoComplete="off"
             onFocus={handleFocus}
-            onBlur={(ev) => handleBlur(ev, "User")}
+            onBlur={(ev) => handleBlur(ev, "Margen")}
             type="text"
             className="inputs"
             name="margen"
@@ -95,7 +95,7 @@ function ProductosFormPage() {
           <input
             autoComplete="off"
             onFocus={handleFocus}
-            onBlur={(ev) => handleBlur(ev, "User")}
+            onBlur={(ev) => handleBlur(ev, "Packaging")}
             type="text"
             className="inputs"
             name="packaging"
@@ -108,7 +108,7 @@ function ProductosFormPage() {
           <input
             autoComplete="off"
             onFocus={handleFocus}
-            onBlur={(ev) => handleBlur(ev, "User")}
+            onBlur={(ev) => handleBlur(ev, "Aggregate")}
             type="text"
             className="inputs"
             name="aggregate"
@@ -121,7 +121,7 @@ function ProductosFormPage() {
           <input
             autoComplete="off"
             onFocus={handleFocus}
-            onBlur={(ev) => handleBlur(ev, "User")}
+            onBlur={(ev) => handleBlur(ev, "AmountRecipe")}
             type="text"
             className="inputs"
             name="amountRecipe"
@@ -134,6 +134,7 @@ function ProductosFormPage() {
           {params.id ? "Editar" : "Crear"}
         </button>
       </form>
+      </div>
     </>
   );
 }

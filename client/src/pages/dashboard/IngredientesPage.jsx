@@ -1,11 +1,11 @@
 // IngredientesPage.jsx
 import React, { useEffect, useState } from "react";
-import { useSistema } from "../context/SistemaContext";
-import Navbar from "../components/navbar/Index";
-import IngredientesRows from "../components/rows/IngredientesRows.jsx";
+import { useSistema } from "../../context/SistemaContext";
+
+import IngredientesRows from "../../components/Rows/IngredientesRows.jsx";
 import { useNavigate } from "react-router-dom";
-import VolverNavegacion from "../components/rows/VolverNavegacion.jsx";
-import SearchBar from "../components/buscador/SearchBar.jsx";
+import VolverNavegacion from "../../components/Rows/VolverNavegacion.jsx";
+import SearchBar from "../../components/Buscador/SearchBar.jsx";
 
 function IngredientesPage() {
   const { getIngredientes, ingredientes } = useSistema();
@@ -40,10 +40,12 @@ function IngredientesPage() {
 
   return (
     <>
-      <Navbar />
       <div className="top-container">
         <VolverNavegacion link="/" name="Home" />
-        <SearchBar searchTerm={searchTerm} onSearchChange={handleSearchChange} />
+        <SearchBar searchTerm={searchTerm} onSearchChange={handleSearchChange} placeholder="Buscar ingredientes..." />
+        <button className="btn btn-create" onClick={(ev) => navigate("/createIngrediente")}>
+          Crear Ingrediente
+        </button>
       </div>
 
       <div className="table-box">
@@ -57,9 +59,6 @@ function IngredientesPage() {
           />
         ))}
 
-        <button className="btn" onClick={(ev) => navigate("/createIngrediente")}>
-          Crear Ingrediente
-        </button>
       </div>
     </>
   );

@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { useSistema } from "../context/SistemaContext";
+import { useSistema } from "../../context/SistemaContext";
 import { useNavigate, useParams } from "react-router-dom";
-import VolverNavegacion from "../components/rows/VolverNavegacion.jsx";
-import Navbar from "../components/navbar/Index";
+import VolverNavegacion from "../../components/Rows/VolverNavegacion.jsx";
 
 function IngredientesFormPage() {
   const [name, setName] = useState("");
@@ -60,13 +59,12 @@ function IngredientesFormPage() {
   };
   return (
     <>
-    <Navbar/>
     <VolverNavegacion link={"/ingredientes"} name={"Ingredientes"}/>
       <div className="container_form">
         {handleErrors(errors)}
         <form
           className="form"
-          onSubmit={(ev) => {
+          onSubmit={async (ev) => {
             ev.preventDefault();
             const ingrediente = {
               name,
@@ -76,11 +74,13 @@ function IngredientesFormPage() {
             };
             try {
               if (name !== "" && cost !== "" && unit !== "" && amount !== "") {
+                let success;
                 if (params.id) {
-                  updateIngrediente(ingrediente, params.id);
+                  success = await updateIngrediente(ingrediente, params.id);
                 } else {
-                  createIngrediente(ingrediente);
+                  success = await createIngrediente(ingrediente);
                 }
+                if (success) navigate('/ingredientes');
               } 
             } catch (error) {
               console.error("Error submitting form:", error);
@@ -92,7 +92,7 @@ function IngredientesFormPage() {
             <input
               autoComplete="off"
               onFocus={handleFocus}
-              onBlur={(ev) => handleBlur(ev, "User")}
+              onBlur={(ev) => handleBlur(ev, "Name")}
               type="text"
               className="inputs"
               name="name"
@@ -105,7 +105,7 @@ function IngredientesFormPage() {
             <input
               autoComplete="off"
               onFocus={handleFocus}
-              onBlur={(ev) => handleBlur(ev, "User")}
+              onBlur={(ev) => handleBlur(ev, "Cost")}
               type="text"
               className="inputs"
               name="cost"
@@ -118,7 +118,7 @@ function IngredientesFormPage() {
             <input
               autoComplete="off"
               onFocus={handleFocus}
-              onBlur={(ev) => handleBlur(ev, "User")}
+              onBlur={(ev) => handleBlur(ev, "Unit")}
               type="text"
               className="inputs"
               name="unit"
@@ -131,7 +131,7 @@ function IngredientesFormPage() {
             <input
               autoComplete="off"
               onFocus={handleFocus}
-              onBlur={(ev) => handleBlur(ev, "User")}
+              onBlur={(ev) => handleBlur(ev, "Amount")}
               type="text"
               className="inputs"
               name="amount"

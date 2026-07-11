@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import Navbar from "../components/navbar/Index";
-import { useSistema } from "../context/SistemaContext";
-import ProductosRows from "../components/rows/ProductosRows";
+
+import { useSistema } from "../../context/SistemaContext";
+import ProductosRows from "../../components/Rows/ProductosRows";
 import { useNavigate } from "react-router-dom";
-import VolverNavegacion from "../components/rows/VolverNavegacion.jsx";
-import SearchBar from "../components/buscador/SearchBar.jsx";
+import VolverNavegacion from "../../components/Rows/VolverNavegacion.jsx";
+import SearchBar from "../../components/Buscador/SearchBar.jsx";
 
 function ProductosPage() {
   const { getProductos, productos } = useSistema();
@@ -27,10 +27,12 @@ function ProductosPage() {
 
   return (
     <>
-      <Navbar />
       <div className="top-container">
         <VolverNavegacion link="/" name="Home"/>
-        <SearchBar searchTerm={searchTerm} onSearchChange={handleSearchChange} />
+        <SearchBar searchTerm={searchTerm} onSearchChange={handleSearchChange} placeholder="Buscar productos..." />
+        <button className="btn btn-create" onClick={(ev) => navigate("/createProductos")}>
+          Crear Producto
+        </button>
       </div>
       <div className="table-box">
         <ProductosRows header={true} producto={null} />
@@ -41,9 +43,6 @@ function ProductosPage() {
             key={producto.id}
           />
         ))}
-      <button className="btn" onClick={(ev) => navigate("/createProductos")}>
-        Create Producto
-      </button>
       </div>
     </>
   );

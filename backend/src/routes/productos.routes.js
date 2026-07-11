@@ -6,12 +6,12 @@ import { bodyProductos,bodyProductosIngrdientes } from "../schemas/productos.sch
 
 const router = new Router();
 
-router.get('/getProducto', authRequired, getProducto);
-router.post('/createProducto', authRequired, validateSchema(bodyProductos), createProducto);
-router.post('/updateProducto/:id',authRequired, validateSchema(bodyProductos), updateProducto);
-router.post('/deleteProducto/:id', authRequired, deleteProducto);
-router.post('/selectIngredientes/:id', authRequired,validateSchema(bodyProductosIngrdientes), selectIngredientes);
-router.get('/getIngredientes/:id', authRequired, getIngredientes)
-router.get('/getProducto/:id', authRequired, getAProducto)
+router.get('/', authRequired, getProducto);
+router.post('/', authRequired, validateSchema(bodyProductos), createProducto);
+router.put('/:id',authRequired, validateSchema(bodyProductos), updateProducto);
+router.delete('/:id', authRequired, deleteProducto);
+router.post('/:id/ingredientes', authRequired,validateSchema(bodyProductosIngrdientes), selectIngredientes);
+router.get('/:id/ingredientes', authRequired, getIngredientes)
+router.get('/:id', authRequired, getAProducto)
 
 export default router;

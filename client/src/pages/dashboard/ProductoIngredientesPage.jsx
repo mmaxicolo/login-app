@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useSistema } from "../context/SistemaContext";
+import { useSistema } from "../../context/SistemaContext";
 import { useParams, useNavigate } from "react-router-dom";
-import Navbar from "../components/navbar/Index";
-import ProductoIngredientesRows from "../components/rows/ProductoIngredientesRows";
-import VolverNavegacion from "../components/rows/VolverNavegacion.jsx";
+
+import ProductoIngredientesRows from "../../components/Rows/ProductoIngredientesRows";
+import VolverNavegacion from "../../components/Rows/VolverNavegacion.jsx";
 
 function ProductoIngredientesPage() {
   const [ingredientes, setIngredientes] = useState([]);
@@ -28,8 +28,15 @@ function ProductoIngredientesPage() {
 
   return (
     <>
-      <Navbar />
-      <VolverNavegacion link={"/productos"} name={"Productos"}/>
+      <div className="top-container">
+        <VolverNavegacion link={"/productos"} name={"Productos"}/>
+        <button
+          className="btn btn-create"
+          onClick={(ev) => navigate(`/selectIngredientes/${params.id}`)}
+        >
+          Seleccionar Ingredientes
+        </button>
+      </div>
       <div className="table-box">
         <h1 className="producto-title">{producto}</h1>
         <ProductoIngredientesRows
@@ -48,12 +55,6 @@ function ProductoIngredientesPage() {
             />
           );
         })}
-      <button
-          className="btn"
-          onClick={(ev) => navigate(`/selectIngredientes/${params.id}`)}
-        >
-          Seleccionar Ingredientes
-        </button>
       </div>
     </>
   );

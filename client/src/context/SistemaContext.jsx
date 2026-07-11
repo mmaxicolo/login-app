@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { Ingrediente, Producto } from "../class/clases.js";
+import { Ingrediente, Producto } from "../utils/clases.js";
 
 import {
   createIngredientesRequest,
@@ -53,6 +53,7 @@ export const SistemaProvider = ({ children }) => {
   const createIngrediente = async (ingrediente) => {
     try {
       await createIngredientesRequest(ingrediente);
+      return true;
     } catch (error) {
       console.error("Error creating ingrediente:", error);
       setErrors(error.response.data);
@@ -61,6 +62,7 @@ export const SistemaProvider = ({ children }) => {
   const updateIngrediente = async (ingrediente, id) => {
     try {
       const res = await updateIngredientesRequest(ingrediente, id);
+      return true;
     } catch (error) {
       console.error("Error updating ingrediente:", error);
       setErrors(error.response.data);
@@ -81,7 +83,7 @@ export const SistemaProvider = ({ children }) => {
   const getAIngrediente = async (id) => {
     try {
       const res = await getAIngredienteRequest(id);
-      return res.data.ingrediente;
+      return res.data;
     } catch (error) {
       console.log(error);
     }
@@ -96,14 +98,13 @@ export const SistemaProvider = ({ children }) => {
           const ingredientesConInfo = await Promise.all(
             producto.ingredientes.map(async (ingrediente) => {
               const info = await getAIngrediente(ingrediente.id);
-              console.log(info);
               //conseguimos la informacion de cada ingrediente por producto
               const ingr = new Ingrediente(
                 ingrediente.id,
-                info[0].name,
-                info[0].cost,
-                info[0].unit,
-                info[0].amount
+                info.name,
+                info.cost,
+                info.unit,
+                info.amount
               );
               // Devolvemos el nuevo objeto de ingrediente con la información adicional
               return {
@@ -126,23 +127,22 @@ export const SistemaProvider = ({ children }) => {
       );
 
       setProductos(productosConInformacion);
-      console.log(productosConInformacion);
     } catch (error) {
       console.log(error);
     }
   };
   const createProducto = async (producto) => {
     try {
-      const res = await createProductoRequest(producto);
-      console.log(res);
+      await createProductoRequest(producto);
+      return true;
     } catch (error) {
       console.log(error);
     }
   };
   const updateProducto = async (id, producto) => {
     try {
-      const res = await updateProductoRequest(id, producto);
-      console.log(res);
+      await updateProductoRequest(id, producto);
+      return true;
     } catch (error) {
       console.log(error);
     }
@@ -150,7 +150,7 @@ export const SistemaProvider = ({ children }) => {
   const getProducto = async (id) => {
     try {
       const res = await getProductoRequest(id);
-      return res.data[0];
+      return res.data;
     } catch (error) {
       console.log(error);
     }

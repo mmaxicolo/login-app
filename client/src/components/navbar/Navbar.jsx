@@ -15,16 +15,19 @@ function Navbar() {
           {!isAuthenticated ? (
             <>
               <li>
-                <a href="/register">Sing Up</a>
+                <a href="/register">Sign Up</a>
               </li>
               <li>
                 <a href="/login">Sign In</a>
               </li>
             </>
           ) : (
-            <li>
-              <a href="/logout">Log Out</a>
-            </li>
+            <>
+              <li><a href="/ingredientes">Ingredientes</a></li>
+              <li><a href="/productos">Productos</a></li>
+              <li><a href="/recetas">Recetas</a></li>
+              <li><a href="/logout" style={{color: '#fca5a5'}}>Log Out</a></li>
+            </>
           )}
         </ul>
       </nav>

@@ -1,71 +1,94 @@
-import { User, Ingrediente } from "../models/user.models.js";
+import Ingrediente from "../models/ingrediente.models.js";
+import Producto from "../models/producto.models.js";
+import { AppError } from "../libs/errors.js";
 
-export const getIngredientes = async (req, res) => {
-  const ingredientes = await User.findOne({ _id: req.user.id });
-  res.json({ ingredientes: ingredientes.ingrediente });
-};
-export const createIngrediente = async (req, res) => {
-  const { name, cost, unit, amount } = req.body;
-  const newIngrediente = new Ingrediente({
-    name,
-    cost,
-    unit,
-    amount,
-  });
-  console.log(newIngrediente);
-  const userCreated = await User.findOneAndUpdate(
-    { _id: req.user.id },
-    { $push: { ingrediente: newIngrediente } },
-    { new: true }
-  );
-
-  res.json(userCreated);
-};
-export const updateIngrediente = async (req, res) => {
-  const { name, cost, unit, amount } = req.body;
-  const { id } = req.params;
-
-  const userUpdated = await User.findOneAndUpdate(
-    { _id: req.user.id, "ingrediente._id": id },
-    {
-      $set: {
-        "ingrediente.$.name": name,
-        "ingrediente.$.cost": cost,
-        "ingrediente.$.unit": unit,
-        "ingrediente.$.amount": amount,
-      },
-    }
-  );
-
-  res.json(userUpdated);
-};
-export const deleteIngrediente = async (req, res) => {
-  const { id } = req.params;
-
-  // Verifica si algún producto utiliza el ingrediente
-  const productoConIngrediente = await User.findOne({
-    _id: req.user.id,
-    'producto.ingredientes.id': id
-  });
-
-  if (productoConIngrediente) {
-    return res.status(400).json({ error: 'El ingrediente está siendo utilizado por al menos un producto. No se puede eliminar.' });
+export const getIngredientes = async (req, res, next) => {
+  try {
+    const ingredientes = await Ingrediente.find({ userId: req.user.id });
+    res.json({ ingredientes });
+  } catch (error) {
+    next(error);
   }
-
-  // Si ningún producto utiliza el ingrediente, procede a eliminarlo
-  const userDeleted = await User.updateOne(
-    { _id: req.user.id },
-    { $pull: { ingrediente: { _id: id } } }
-  );
-
-  res.json(userDeleted);
 };
 
-export const getAIngrediente = async (req, res) => {
-  const { id } = req.params;
-  const ingredientes = await User.findOne(
-    { _id: req.user.id, "ingrediente._id": id },
-    { "ingrediente.$": 1 }
-  );
-  res.json(ingredientes);
+export const createIngrediente = async (req, res, next) => {
+  try {
+    const { name, cost, unit, amount } = req.body;
+    const newIngrediente = new Ingrediente({
+      userId: req.user.id,
+      name,
+      cost,
+      unit,
+      amount,
+    });
+    
+    await newIngrediente.save();
+    res.status(201).json(newIngrediente);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateIngrediente = async (req, res, next) => {
+  try {
+    const { name, cost, unit, amount } = req.body;
+    const { id } = req.params;
+
+    const ingrediente = await Ingrediente.findOneAndUpdate(
+      { _id: id, userId: req.user.id },
+      { name, cost, unit, amount },
+      { new: true, runValidators: true }
+    );
+
+    if (!ingrediente) throw new AppError("Ingrediente no encontrado", 404);
+    res.json(ingrediente);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteIngrediente = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    // Verifica si algún producto utiliza el ingrediente
+    const productoConIngrediente = await Producto.findOne({
+      userId: req.user.id,
+      "ingredientes.id": id,
+    });
+
+    if (productoConIngrediente) {
+      throw new AppError(
+        "El ingrediente está siendo utilizado por al menos un producto. No se puede eliminar.",
+        400
+      );
+    }
+
+    const ingrediente = await Ingrediente.findOneAndDelete({
+      _id: id,
+      userId: req.user.id,
+    });
+
+    if (!ingrediente) throw new AppError("Ingrediente no encontrado", 404);
+
+    res.json({ message: "Ingrediente eliminado correctamente" });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAIngrediente = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const ingrediente = await Ingrediente.findOne({
+      _id: id,
+      userId: req.user.id,
+    });
+    
+    if (!ingrediente) throw new AppError("Ingrediente no encontrado", 404);
+    
+    res.json(ingrediente);
+  } catch (error) {
+    next(error);
+  }
 };
